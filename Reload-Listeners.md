@@ -40,8 +40,6 @@ SolRegistries.Data.RELOAD.register(manager -> {
 });
 ```
 
----
-
 ### IReloadListener
 
 ```java
@@ -57,3 +55,20 @@ This interface also has utility methods to quickly read a Resource as a JsonObje
 static JsonObject open(Map.Entry<ResourceLocation, Resource> entry);
 static JsonObject open(ResourceLocation id, Resource resource);
 ```
+
+---
+
+### SimpleDataRegistry\<T>
+
+A helper class and simple use of IReloadListener.
+
+Make a new instance using `public SimpleDataRegistry(String path, Reader<T> reader)`.
+It will automatically fire on every resource reload and grab all resources in `path`, read them using `reader`, and store the resulting values.
+
+Values can then be accessed using `get(ResourceLocation id)` or `getAll()`.
+
+Can be useful to quickly declare new data registries while avoiding boilerplate.
+
+### Reader\<T>
+
+Very basically an alias for BiFunction<ResourceLocation, JsonObject, T>.
